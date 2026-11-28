@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#eff3f0" />
+    <title>Psykologi · Svenska</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./study-data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <main>
+      <header>
+        <button class="brand" id="home">Psykologi</button>
+        <div class="right">
+          <button id="stats" class="ghost">Framsteg</button>
+          <button id="calm" class="ghost" aria-pressed="false">Lugn</button>
+          <details class="translation-help" lang="fi" translate="no">
+            <summary>Suomeksi</summary>
+            <div class="translation-instructions">
+              <strong>Käännä sivu Chromessa</strong>
+              <p>
+                Valitse osoiterivin käännöskuvake. Jos kuvaketta ei näy,
+                napsauta sivua hiiren oikealla ja valitse käännöstoiminto.
+                Valitse kohdekieleksi suomi.
+              </p>
+              <p>Kirjoitustehtävissä vastaa ruotsiksi.</p>
+              <a href="https://support.google.com/chrome/answer/173424?hl=fi"
+                >Chromen käännösohje</a
+              >
+            </div>
+          </details>
+        </div>
+      </header>
+      <div id="app"></div>
+      <footer class="footer">
+        <p>Dina framsteg sparas i den här webbläsaren.</p>
+        <details class="sources">
+          <summary>Källor till utvalda begrepp och studier</summary>
+          <ul>
+            <li>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/25961374/"
+                >Vukasović och Bratko (2015) om personlighetens ärftlighet</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.sciencedirect.com/science/article/pii/S000169182100175X"
+                >Jonason m.fl. (2021) om ghosting och den mörka triaden</a
+              >
+            </li>
+            <li>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/24489416/"
+                >Dunst m.fl. (2014) om neural effektivitet och uppgiftens
+                svårighet</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2015.00038/full"
+                >Reuter m.fl. (2015) om BAS och BIS i den reviderade teorin</a
+              >
+            </li>
+            <li>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/16594837/"
+                >McAdams och Pals (2006) om drag, anpassningar och
+                livsberättelser</a
+              >
+            </li>
+            <li>
+              <a href="https://doi.org/10.9707/2307-0919.1014"
+                >Hofstede (2011) om kulturella dimensioner</a
+              >
+            </li>
+            <li>
+              <a href="https://doi.org/10.1146/annurev.soc.27.1.363"
+                >Link och Phelan (2001) om stigma</a
+              >
+            </li>
+            <li>
+              <a href="https://doi.org/10.1037/0022-3514.35.4.250"
+                >Nisbett och Wilson (1977) om haloeffekten</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://condor.depaul.edu/phenry1/2003%20Sears%20%26%20Henry%2C%20JPSP.pdf"
+                >Sears och Henry (2003) om symbolisk rasism</a
+              >
+            </li>
+            <li>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/8800951/"
+                >Gallese m.fl. (1996) om spegelneuron</a
+              >
+            </li>
+            <li>
+              <a href="https://www.un.org/academic-impact/sustainability"
+                >FN:s definition av hållbar utveckling</a
+              >
+            </li>
+            <li>
+              <a href="https://doi.org/10.1126/science.162.3859.1243"
+                >Hardin (1968) om allmänningens tragedi</a
+              >
+            </li>
+          </ul>
+        </details>
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>
