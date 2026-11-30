@@ -568,7 +568,7 @@ function home() {
     `<section class="hero">
       <div class="hero-intro">
         <h1>Studera psykologi</h1>
-        <p>Läs, träna ur minnet och testa vad som sitter. Börja med provfokus om du är ny här.</p>
+        <p>Läs, träna ur minnet och testa dina färdigheter. Börja med provfokus om du är ny här.</p>
         <a class="hero-start" href="#study-path">Välj hur du vill träna <span aria-hidden="true">↓</span></a>
       </div>
       <div class="buddy">
