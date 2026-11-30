@@ -83,7 +83,7 @@ const MODES = [
     "flash",
     "▤",
     "Vändkort",
-    "Minns begreppet innan du vänder kortet",
+    "Försök minnas definitionen innan du vänder kortet",
     "Lätt repetition",
   ],
   [
@@ -111,7 +111,7 @@ const MODES = [
     "pairs",
     "◈",
     "Begreppspar",
-    "Para ihop begrepp och definition",
+    "Para ihop begrepp med deras definitioner",
     "Spela en stund",
   ],
   [
@@ -174,7 +174,7 @@ const MODES = [
     "explain",
     "✎",
     "Förklara begrepp",
-    "Svara med egna ord och jämför med modell",
+    "Svara med egna ord och jämför med modellsvaret",
     "Aktiv återkallning",
   ],
 ];
@@ -211,7 +211,7 @@ MODES.push(
     "chapterOpen",
     "✎",
     "Kapitel: öppna frågor",
-    "Motivera svar med egna ord",
+    "Motivera dina svar med egna ord",
     "Provsvar",
   ],
   [
@@ -471,7 +471,7 @@ const BUDDY_TIPS = [
   "Stäng anteckningarna en stund. Vad kan du förklara ur minnet?",
   "Fel svar? Försök förklara samma idé igen efter några andra frågor.",
   "Träna en kort stund idag och återkom en annan dag. Då får minnet jobba igen.",
-  "Kan du förklara begreppet för någon på en enda mening? Låtsas att jag lyssnar!",
+  "Kan du förklara begreppet för någon med en enda mening? Låtsas att jag lyssnar!",
 ];
 
 function buddyFace() {
@@ -605,7 +605,7 @@ function home() {
       ${varietyOptions()}
     </section>
     <section class="section">
-      <h2 class="section-head">Alla övningar och material</h2>
+      <h2 class="section-head">Alla övningar och allt material</h2>
       <div class="mode-groups">
         ${HOME_SECTIONS.map(([title, keys]) => modeSection(title, keys)).join("")}
       </div>
@@ -1152,7 +1152,7 @@ function grade(ok, given) {
     );
     $("hideModel").onclick = () => {
       show(
-        `<div class="feedback"><h3>Återkalla svaret</h3><textarea id="retryText" placeholder="Förklara ur minnet eller säg svaret högt…"></textarea><button class="secondary" id="compare">Jämför med modellen</button></div>`,
+        `<div class="feedback"><h3>Återkalla svaret</h3><textarea id="retryText" placeholder="Förklara ur minnet eller säg svaret högt…"></textarea><button class="secondary" id="compare">Jämför med modellsvaret</button></div>`,
         "fb",
       );
       $("compare").onclick = () => {
@@ -1224,7 +1224,7 @@ function pairNext() {
   if (!g) return;
   if (!g.queue.length) {
     page(
-      `<section class="panel stack">${head("Begreppspar", "Spelet är klart")}<h2>${g.points}/${g.total} rätt på första försöket</h2><p>Alla par har nu hittats. Upprepa felaktiga begrepp i snabbspåret för att befästa dem.</p><div class="actions"><button class="primary" id="again">Spela igen</button><button class="secondary" data-mode="quick">Snabbspår</button></div></section>`,
+      `<section class="panel stack">${head("Begreppspar", "Spelet är klart")}<h2>${g.points}/${g.total} rätt på första försöket</h2><p>Alla par har nu hittats. Repetera de begrepp du svarade fel på i snabbspåret för att befästa dem.</p><div class="actions"><button class="primary" id="again">Spela igen</button><button class="secondary" data-mode="quick">Snabbspår</button></div></section>`,
       "finish",
     );
     $("quit").onclick = home;
@@ -1299,7 +1299,7 @@ function statistics() {
   mode = null;
   let n = Object.keys(S.explained).filter((k) => S.explained[k]).length;
   page(
-    `<section class="panel stack">${head("Framsteg", "Dina lokala studieuppgifter")}<h2>Din utveckling</h2><div class="statsgrid"><div class="stat"><small>Poäng</small><strong>${S.points}</strong></div><div class="stat"><small>Förklarade</small><strong>${n}</strong></div><div class="stat"><small>Tränade</small><strong>${Object.keys(S.seen).length}</strong></div></div><p class="note">Snabbspåret och fördjupningsspåret har separata nivåer. Synonymer räknas som ett begrepp i träningsomgångar.</p>${!storageOK ? '<p class="feedback bad">Webbläsaren blockerar lokal lagring. Exportera framstegen innan du stänger sidan.</p>' : ""}<div class="actions"><button class="primary" data-mode="review">Repetera förklarade</button><button class="secondary" id="export">Exportera framsteg</button><button class="ghost" id="import">Importera</button></div><input type="file" id="file" accept="application/json,.json" hidden><button class="ghost" id="reset">Nollställ svenska framsteg</button></section>`,
+    `<section class="panel stack">${head("Framsteg", "Dina sparade studieresultat")}<h2>Din utveckling</h2><div class="statsgrid"><div class="stat"><small>Poäng</small><strong>${S.points}</strong></div><div class="stat"><small>Förklarade</small><strong>${n}</strong></div><div class="stat"><small>Tränade</small><strong>${Object.keys(S.seen).length}</strong></div></div><p class="note">Snabbspåret och fördjupningsspåret har separata nivåer. Synonymer räknas som ett begrepp i träningsomgångar.</p>${!storageOK ? '<p class="feedback bad">Webbläsaren blockerar lokal lagring. Exportera framstegen innan du stänger sidan.</p>' : ""}<div class="actions"><button class="primary" data-mode="review">Repetera förklarade</button><button class="secondary" id="export">Exportera framsteg</button><button class="ghost" id="import">Importera</button></div><input type="file" id="file" accept="application/json,.json" hidden><button class="ghost" id="reset">Nollställ dina framsteg i den svenska versionen</button></section>`,
     "stats",
   );
   $("quit").onclick = home;
@@ -1321,7 +1321,7 @@ function statistics() {
       if (!f) return;
       let s = JSON.parse(await f.text());
       if (!valid(s)) throw Error();
-      if (confirm("Ersätta svenska framsteg med den importerade filen?")) {
+      if (confirm("Ersätta dina framsteg i den svenska versionen med uppgifterna i den importerade filen?")) {
         S = { ...def(), ...s };
         save();
         calm();
@@ -1334,7 +1334,7 @@ function statistics() {
     }
   };
   $("reset").onclick = () => {
-    if (confirm("Vill du verkligen radera dina svenska framsteg?")) {
+    if (confirm("Vill du verkligen radera dina framsteg i den svenska versionen?")) {
       S = def();
       save();
       calm();

@@ -14,7 +14,7 @@ const DATA = {
       root: 1,
       term: "Hjärnbarken (cortex)",
       definition:
-        "Storhjärnans yttre lager, huvudsakligen nervcellskroppar; viktigt för tänkande och minne. Olika områden har olika funktioner.",
+        "Storhjärnans yttre lager, som huvudsakligen består av nervcellskroppar och är viktigt för tänkande och minne. Olika områden har olika funktioner.",
       p: 2,
     },
     {
@@ -82,7 +82,7 @@ const DATA = {
     {
       id: 10,
       root: 10,
-      term: "Låt gå-ledarskap",
+      term: "Låt-gå-ledarskap",
       definition:
         "Ledarskapsstil där ledaren överlåter uppgifterna till gruppen och själv står vid sidan av arbetet.",
       p: 0,
@@ -210,7 +210,7 @@ const DATA = {
       root: 26,
       term: "Betingning",
       definition:
-        "Inlärning genom koppling mellan stimuli (klassisk) eller genom beteendets konsekvenser (operant).",
+        "Inlärning genom kopplingar mellan stimuli (klassisk betingning) eller genom beteendets konsekvenser (operant betingning).",
       p: 2,
     },
     {
@@ -256,7 +256,7 @@ const DATA = {
       root: 130,
       term: "Emotionell instabilitet",
       definition:
-        "Ett av de fem stora personlighetsdragen; benägenhet till oro och negativa känslor, motsatsen är emotionell stabilitet.",
+        "Ett av de fem stora personlighetsdragen; benägenhet till oro och negativa känslor. Motsatsen är emotionell stabilitet.",
       p: 0,
     },
     {
@@ -301,7 +301,7 @@ const DATA = {
       root: 38,
       term: "Osäkerhetsundvikande",
       definition:
-        "Dimension i Hofstedes modell som beskriver i vilken grad osäkra eller otydliga situationer upplevs som obehagliga och man föredrar förutsägbarhet.",
+        "Dimension i Hofstedes modell som beskriver i vilken grad människor upplever osäkra eller otydliga situationer som obehagliga och föredrar förutsägbarhet.",
       p: 1,
     },
     {
@@ -797,7 +797,7 @@ const DATA = {
       root: 101,
       term: "Deskriptiv forskning",
       definition:
-        "Forskningsansats som beskriver hur vanligt eller hur ett fenomen förekommer.",
+        "Forskningsansats som beskriver ett fenomen, hur det yttrar sig eller hur vanligt det är.",
       p: 2,
     },
     {
@@ -945,7 +945,7 @@ const DATA = {
       root: 120,
       term: "Jaget (självet)",
       definition:
-        "Upplevelsen av sig själv som en från andra skild person, och beskrivningar av vem man är.",
+        "Upplevelsen av sig själv som en person som är skild från andra, samt beskrivningar av vem man är.",
       p: 0,
     },
     {
@@ -1023,7 +1023,7 @@ const DATA = {
       root: 130,
       term: "Neuroticism",
       definition:
-        "Ett av de fem stora personlighetsdragen; benägenhet till oro och negativa känslor, motsatsen är emotionell stabilitet.",
+        "Ett av de fem stora personlighetsdragen; benägenhet till oro och negativa känslor. Motsatsen är emotionell stabilitet.",
       p: 0,
     },
     {
@@ -1354,7 +1354,7 @@ const DATA = {
       root: 172,
       term: "Uppnådd identitet",
       definition:
-        "Fas där individen efter utforskande funnit en relativt stabil uppfattning om sig själv, sina värderingar och sin plats i världen.",
+        "Fas där individen efter en period av utforskande har funnit en relativt stabil uppfattning om sig själv, sina värderingar och sin plats i världen.",
       p: 2,
     },
     {
@@ -1464,7 +1464,7 @@ const DATA = {
       root: 186,
       term: "Teorin om social identitet",
       definition:
-        "Tajfels och Turners teori om hur grupptillhörighet och positiv särskillnad från utgrupper formar social identitet.",
+        "Tajfels och Turners teori om hur grupptillhörighet och positiv åtskillnad från utgrupper formar social identitet.",
       p: 0,
     },
     {
@@ -1581,7 +1581,7 @@ const DATA = {
       root: 201,
       term: "Diskriminering",
       definition:
-        "Ojämlik behandling på grund av en persons eller grupps egenskaper; kan vara handling eller underlåtenhet.",
+        "Ojämlik behandling på grund av en persons eller grupps egenskaper; kan bestå i handlingar eller underlåtenhet att handla.",
       p: 0,
     },
     {
@@ -1604,7 +1604,7 @@ const DATA = {
       root: 204,
       term: "Fallstudie",
       definition:
-        "Forskningsansats där ett enskilt fall, en person eller en grupp, studeras ingående.",
+        "Forskningsansats där ett enskilt fall, till exempel en person eller en grupp, studeras ingående.",
       p: 1,
     },
     {
@@ -1683,7 +1683,7 @@ const DATA = {
       root: 214,
       term: "Handlings- och tolkningsstil",
       definition:
-        "Psykologiska sätt som individen brukar använda för att hantera olika situationer.",
+        "Typiska sätt för individen att tolka och hantera olika situationer.",
       p: 0,
     },
     {
@@ -1746,7 +1746,7 @@ const DATA = {
       root: 222,
       term: "Forskningsansats",
       definition:
-        "Övergripande sätt att genomföra forskning, exempelvis experimentell, korrelationell, deskriptiv eller fallstudie.",
+        "Övergripande sätt att genomföra forskning, exempelvis experimentell, korrelationell eller deskriptiv forskning eller en fallstudie.",
       p: 1,
     },
     {
@@ -1972,7 +1972,7 @@ const DATA = {
   chapters: [
     {
       n: 1,
-      title: "Personlighet, jaget och självbild",
+      title: "Personlighet, jaget och självbilden",
       summary:
         "Personligheten är en relativt varaktig helhet av psykiska egenskaper. Drag är tendenser, inte regler. Jaget är upplevelsen av att vara en egen person; självbilden är uppfattningen om hur man är. Scheman och respons påverkar självbilden.",
       questions: [
@@ -2044,7 +2044,7 @@ const DATA = {
         {
           id: "c1-5",
           p: 0,
-          prompt: "Jämför personlighet, jaget, självbild och temperament.",
+          prompt: "Jämför personligheten, jaget, självbilden och temperamentet.",
           answer:
             "Personlighet: relativt stabil helhet av psykiska egenskaper. Jaget: upplevelsen av att vara en egen person. Självbild: uppfattningen om egna egenskaper, roller och övertygelser. Temperament: medfödd reaktionsgrund som personligheten utvecklas på. Ge exempel och beakta miljön.",
           options: [],
@@ -2061,13 +2061,13 @@ const DATA = {
           id: "c2-0",
           p: 0,
           prompt:
-            "Ett instrument ger alltid samma felaktiga resultat. Hur är det?",
-          answer: "Tillförlitligt, men saknar validitet.",
+            "Ett mätinstrument ger alltid samma felaktiga resultat. Hur kan dess reliabilitet och validitet beskrivas?",
+          answer: "Det har hög reliabilitet men saknar validitet.",
           options: [
-            "Tillförlitligt, men saknar validitet.",
-            "Valitt men inte reliabelt.",
-            "Har både validitet och reliabilitet.",
-            "Varken reliabilitet eller validitet.",
+            "Det har hög reliabilitet men saknar validitet.",
+            "Det har hög validitet men låg reliabilitet.",
+            "Det har både hög validitet och hög reliabilitet.",
+            "Det har varken hög reliabilitet eller hög validitet.",
           ],
         },
         {
@@ -2140,7 +2140,7 @@ const DATA = {
           prompt:
             "Planera en studie om samvetsgrannhet och bedöm mätinstrumentets kvalitet.",
           answer:
-            "Definiera egenskapen och operationalisera den med flera påståenden. Standardisera instruktioner och poängsättning, bedöm reliabilitet och validitet. Välj lämpligt urval, beakta snedvridningar i självskattning och komplettera med observation.",
+            "Definiera egenskapen och operationalisera den med flera påståenden. Standardisera instruktioner och poängsättning och bedöm reliabilitet och validitet. Välj ett lämpligt urval, beakta snedvridningar i självskattning och komplettera med observation.",
           options: [],
         },
         {
@@ -2194,7 +2194,7 @@ const DATA = {
           id: "c3-1",
           p: 0,
           prompt:
-            "Två barn reagerar olika på samma spökhistoria. Vilket samspel?",
+            "Två barn reagerar olika på samma spökhistoria. Vilken typ av samspel illustrerar detta?",
           answer: "Reaktivt.",
           options: ["Reaktivt.", "Evokativt.", "Proaktivt.", "Standardiserat."],
         },
@@ -2202,7 +2202,7 @@ const DATA = {
           id: "c3-2",
           p: 0,
           prompt:
-            "Ett lugnt barn får ett lugnt bemötande av vuxna. Vilket samspel?",
+            "Ett lugnt barn får ett lugnt bemötande av vuxna. Vilken typ av samspel illustrerar detta?",
           answer: "Evokativt.",
           options: [
             "Evokativt.",
@@ -2215,7 +2215,7 @@ const DATA = {
           id: "c3-3",
           p: 0,
           prompt:
-            "En musikintresserad ung person söker sig till ett band. Vilket samspel?",
+            "En musikintresserad ung person söker sig till ett band. Vilken typ av samspel illustrerar detta?",
           answer: "Proaktivt.",
           options: ["Proaktivt.", "Evokativt.", "Reaktivt.", "Passivt."],
         },
@@ -2227,7 +2227,7 @@ const DATA = {
           options: [
             "För att bedöma arvets bidrag till variation i egenskaper.",
             "För att visa att miljön aldrig påverkar.",
-            "För att bestämma exakt en enskild persons genetiska andel.",
+            "För att exakt bestämma den genetiska andelen av en enskild persons egenskap.",
             "För att mäta gruppsammanhållning.",
           ],
         },
@@ -2316,9 +2316,9 @@ const DATA = {
           id: "c4-1",
           p: 0,
           prompt: "Vilka tre temperamentstyper beskrev Thomas och Chess?",
-          answer: "Lätt, svårt och långsamt anpassande temperament.",
+          answer: "Lätt, svårt och långsamt anpassningsbart temperament.",
           options: [
-            "Lätt, svårt och långsamt anpassande temperament.",
+            "Lätt, svårt och långsamt anpassningsbart temperament.",
             "Introvert, neurotisk och kreativ.",
             "Reaktivt, evokativt och proaktivt samspel.",
             "Analytiskt, kreativt och praktiskt temperament.",
@@ -2329,12 +2329,12 @@ const DATA = {
           p: 0,
           prompt:
             "Ett spädbarn är försiktigt först men vänjer sig gradvis. Vilken typ?",
-          answer: "Långsamt anpassande.",
+          answer: "Långsamt anpassningsbart.",
           options: [
-            "Långsamt anpassande.",
+            "Långsamt anpassningsbart.",
             "Lätt.",
             "Svårt.",
-            "Ohämmat enligt definitionen av Kagan.",
+            "Ohämmat enligt Kagans definition.",
           ],
         },
         {
@@ -2377,7 +2377,7 @@ const DATA = {
         {
           id: "c4-6",
           p: 0,
-          prompt: "Jämför Thomas och Chess med Kagans temperamentforskning.",
+          prompt: "Jämför Thomas och Chess temperamentforskning med Kagans.",
           answer:
             "Thomas och Chess: föräldrars bedömningar av nio drag, tre typer och mellanformer, långtidsuppföljning. Kagan: laboratorieobservationer, hämmat och ohämmat temperament, fysiologiska mätningar och uppföljning. Båda belyser relativ stabilitet; miljön påverkar utvecklingen.",
           options: [],
@@ -2519,13 +2519,13 @@ const DATA = {
       n: 6,
       title: "Motivation, tolkningar och självförmåga",
       summary:
-        "Motiv, mål och tolkningar hjälper oss förstå varför beteendet varierar. Banduras sociokognitiva teori betonar samspelet mellan individ, miljö och handling. Självförmåga är tilltro till den egna förmågan i en uppgift.",
+        "Motiv, mål och tolkningar hjälper oss att förstå varför beteendet varierar. Banduras sociokognitiva teori betonar samspelet mellan individ, miljö och handling. Självförmåga är tilltro till den egna förmågan i en uppgift.",
       questions: [
         {
           id: "c6-0",
           p: 0,
           prompt:
-            "En elev förklarar dåligt vitsord med ett svårt prov. Vilken attribution?",
+            "En elev förklarar ett dåligt vitsord med att provet var svårt. Vilken typ av attribution är det?",
           answer: "Extern.",
           options: ["Extern.", "Intern.", "Evokativ.", "Narrativ."],
         },
@@ -2584,7 +2584,7 @@ const DATA = {
           id: "c6-5",
           p: 0,
           prompt:
-            "Två studerande får samma vitsord men reagerar olika. Förklara med Bandura.",
+            "Två studerande får samma vitsord men reagerar olika. Förklara med hjälp av Banduras teori.",
           answer:
             "Situationen är densamma men förväntningar, mål, scheman och attributioner skiljer sig. Tolkningar leder till olika känslor och handlingar. Självförmågan påverkar om man försöker igen. Handlingar och respons formar kommande tolkningar.",
           options: [],
@@ -2626,7 +2626,7 @@ const DATA = {
         {
           id: "c7-1",
           p: 0,
-          prompt: "Vilken ordning har McAdams modell nedifrån och upp?",
+          prompt: "I vilken ordning kommer nivåerna i McAdams modell, nedifrån och upp?",
           answer: "Drag → mål och tolkningsstilar → livsberättelse.",
           options: [
             "Drag → mål och tolkningsstilar → livsberättelse.",
@@ -2731,7 +2731,7 @@ const DATA = {
           id: "c8-3",
           p: 1,
           prompt:
-            "Vilket är medelvärdet och intervallet för cirka 68 procent på en normalfördelad IQ-skala med standardavvikelsen 15?",
+            "Vad är medelvärdet på en normalfördelad IQ-skala med standardavvikelsen 15, och inom vilket intervall ligger cirka 68 procent av resultaten?",
           answer: "100 och 85–115.",
           options: [
             "100 och 85–115.",
@@ -2772,7 +2772,7 @@ const DATA = {
           p: 1,
           prompt: "Bedöm intelligenstestens nytta och begränsningar.",
           answer:
-            "Definiera intelligens, g-faktorn, flytande och kristalliserad intelligens. Beskriv WAIS, IQ som jämförelsemått och normalfördelning. Nytta: bedömning av stödbehov och neuropsykologi. Begränsningar: motivation, vakenhet, kultur, begränsad täckning av kreativitet och sociala färdigheter. Människovärde följer inte av testpoäng.",
+            "Definiera intelligens, g-faktorn, flytande och kristalliserad intelligens. Beskriv WAIS, IQ som jämförelsemått och normalfördelning. Nytta: bedömning av stödbehov och neuropsykologi. Begränsningar: motivation, vakenhet, kultur, begränsad täckning av kreativitet och sociala färdigheter. En människas värde avgörs inte av testpoäng.",
           options: [],
         },
         {
@@ -2780,9 +2780,9 @@ const DATA = {
           p: 0,
           prompt: "Vad innebär intelligens inom psykologin?",
           answer:
-            "Psykisk förmåga att resonera, lära, planera och lösa problem.",
+            "Psykisk förmåga att resonera, lära sig, planera och lösa problem.",
           options: [
-            "Psykisk förmåga att resonera, lära, planera och lösa problem.",
+            "Psykisk förmåga att resonera, lära sig, planera och lösa problem.",
             "Enbart mängden memoriserade fakta.",
             "Enbart social status.",
             "Förmågan att anpassa sig till grupptryck.",
@@ -2877,9 +2877,9 @@ const DATA = {
           p: 2,
           prompt: "Vad stödjer kreativitet?",
           answer:
-            "Inre motivation, övning, experimenterande och uppmuntrande klimat.",
+            "Inre motivation, övning, experimenterande och ett uppmuntrande klimat.",
           options: [
-            "Inre motivation, övning, experimenterande och uppmuntrande klimat.",
+            "Inre motivation, övning, experimenterande och ett uppmuntrande klimat.",
             "Ständig tidspress och rädsla för fel.",
             "Endast en tillåten idé.",
             "Fullständig avsaknad av kunskap.",
@@ -2908,7 +2908,7 @@ const DATA = {
           answer: "Ett projektteam med en gemensam uppgift.",
           options: [
             "Ett projektteam med en gemensam uppgift.",
-            "En tillfällig hissfolkmassa utan gemensam uppgift.",
+            "En tillfällig samling människor i en hiss utan gemensam uppgift.",
             "En hel ålderskategori utan samspel.",
             "En genetisk population.",
           ],
@@ -2956,7 +2956,7 @@ const DATA = {
           p: 0,
           prompt: "En ledare diskuterar och samarbetar jämlikt. Vilken stil?",
           answer: "Demokratisk.",
-          options: ["Demokratisk.", "Auktoritär.", "Låt gå.", "Hämmad."],
+          options: ["Demokratisk.", "Auktoritär.", "Låt-gå-stil.", "Hämmad."],
         },
         {
           id: "c10-5",
@@ -3154,9 +3154,9 @@ const DATA = {
           p: 1,
           prompt: "Vad är maktdistans?",
           answer:
-            "Kulturell uppfattning om maktfördelning och hierarkins acceptans.",
+            "I vilken grad en ojämlik maktfördelning och hierarkier accepteras i en kultur.",
           options: [
-            "Kulturell uppfattning om maktfördelning och hierarkins acceptans.",
+            "I vilken grad en ojämlik maktfördelning och hierarkier accepteras i en kultur.",
             "Fysiskt avstånd mellan chefen och anställda.",
             "En persons intelligenskvot.",
             "En typ av betingning.",
@@ -3403,7 +3403,7 @@ const DATA = {
           id: "c14-5",
           p: 1,
           prompt:
-            "Förklara fördomars uppkomst, följder och hur de kan minskas.",
+            "Förklara hur fördomar uppstår, vilka följder de får och hur de kan minskas.",
           answer:
             "Skilj mellan stereotyp, fördom och diskriminering. Beakta kognitiva, känslomässiga och beteendemässiga aspekter, socialisation och social identitet. Följder är ojämlikhet och sämre välbefinnande. Åtgärder: förändrade normer, empati, individuell bedömning och positiv kontakt.",
           options: [],
@@ -3497,7 +3497,7 @@ const DATA = {
           id: "c15-3",
           p: 1,
           prompt:
-            "Vilken övertalning ger ofta en mer varaktig attitydförändring?",
+            "Vilken typ av bearbetning av argument ger ofta en mer varaktig attitydförändring?",
           answer: "Analytisk och kritisk granskning av argument.",
           options: [
             "Analytisk och kritisk granskning av argument.",
@@ -3672,9 +3672,9 @@ const DATA = {
           p: 1,
           prompt: "Hur kan gruppnormer främja miljövänligt beteende?",
           answer:
-            "Viktiga gruppmedlemmar visar exempel och förstärker handlingen.",
+            "Viktiga gruppmedlemmar föregår med gott exempel och förstärker beteendet.",
           options: [
-            "Viktiga gruppmedlemmar visar exempel och förstärker handlingen.",
+            "Viktiga gruppmedlemmar föregår med gott exempel och förstärker beteendet.",
             "Normer påverkar aldrig beteende.",
             "Gruppen gör alltid miljöval omöjliga.",
             "Normer är enbart biologiska reflexer.",
@@ -3809,7 +3809,7 @@ const DATA = {
             "Variablerna har ett samband, men orsakssambandets riktning är oklar.",
           options: [
             "Variablerna har ett samband, men orsakssambandets riktning är oklar.",
-            "Rättvisa är bevisligen enda orsaken till produktivitet.",
+            "Rättvisa är bevisligen den enda orsaken till produktivitet.",
             "Produktivitet orsakar alltid rättvisa.",
             "En tredje variabel kan inte påverka sambandet.",
           ],
@@ -3826,9 +3826,9 @@ const DATA = {
           id: "c18-7",
           p: 1,
           prompt: "Vad är en direkt replikation?",
-          answer: "Att upprepa studien så likt originalet som möjligt.",
+          answer: "Att upprepa studien på ett sätt som ligger så nära originalet som möjligt.",
           options: [
-            "Att upprepa studien så likt originalet som möjligt.",
+            "Att upprepa studien på ett sätt som ligger så nära originalet som möjligt.",
             "Att pröva en helt annan hypotes.",
             "Att ersätta samtliga metoder med nya.",
             "Att bara läsa den ursprungliga rapporten.",
@@ -3844,9 +3844,9 @@ const DATA = {
       p: 0,
       prompt: "Vad skiljer temperament från personlighet?",
       answer:
-        "Temperament är medfödd reaktionsgrund; personlighet är en bredare, relativt stabil psykisk helhet.",
+        "Temperament är en medfödd grund för hur man reagerar; personlighet är en bredare, relativt stabil psykisk helhet.",
       options: [
-        "Temperament är medfödd reaktionsgrund; personlighet är en bredare, relativt stabil psykisk helhet.",
+        "Temperament är en medfödd grund för hur man reagerar; personlighet är en bredare, relativt stabil psykisk helhet.",
         "Personlighet är medfödd reaktion och temperament helt inlärt.",
         "De är identiska.",
         "Temperament är självbild.",
@@ -3935,7 +3935,7 @@ const DATA = {
       id: "t8",
       chapter: "3",
       p: 0,
-      prompt: "Vad innebär heritabilitet 0,50?",
+      prompt: "Vad innebär en heritabilitet på 0,50?",
       answer:
         "Cirka hälften av variationen i populationen förklaras av genetiska skillnader.",
       options: [
@@ -3958,7 +3958,7 @@ const DATA = {
       id: "t10",
       chapter: "3",
       p: 0,
-      prompt: "Ett glatt barn får vuxna att le. Vilket samspel?",
+      prompt: "Ett glatt barn får vuxna att le. Vilken typ av samspel illustrerar detta?",
       answer: "Evokativt.",
       options: ["Evokativt.", "Reaktivt.", "Proaktivt.", "Longitudinellt."],
     },
@@ -3967,7 +3967,7 @@ const DATA = {
       chapter: "3",
       p: 0,
       prompt:
-        "Samma respons känns som kritik för en och uppmuntran för en annan. Vilket samspel?",
+        "Samma respons känns som kritik för en och uppmuntran för en annan. Vilken typ av samspel illustrerar detta?",
       answer: "Reaktivt.",
       options: ["Reaktivt.", "Proaktivt.", "Evokativt.", "Standardiserat."],
     },
@@ -4070,7 +4070,7 @@ const DATA = {
       chapter: "6",
       p: 0,
       prompt:
-        "En elev förklarar misslyckande med för lite övning. Vilket begrepp?",
+        "En elev förklarar ett misslyckande med för lite övning. Vilket begrepp?",
       answer: "Attribution.",
       options: ["Attribution.", "Självbild.", "Konformitet.", "Stigma."],
     },
@@ -4118,7 +4118,7 @@ const DATA = {
       id: "t24",
       chapter: "10",
       p: 0,
-      prompt: "En nära, långvarig vänkrets är vilken gruppform?",
+      prompt: "Vilken gruppform är en nära, långvarig vänkrets ett exempel på?",
       answer: "Intimgrupp.",
       options: [
         "Intimgrupp.",
@@ -4132,7 +4132,7 @@ const DATA = {
       chapter: "10",
       p: 0,
       prompt:
-        "Ett tillfälligt projektteam med gemensam uppgift är vilken gruppform?",
+        "Vilken gruppform är ett tillfälligt projektteam med en gemensam uppgift ett exempel på?",
       answer: "Uppgiftsorienterad grupp.",
       options: [
         "Uppgiftsorienterad grupp.",
@@ -4183,7 +4183,7 @@ const DATA = {
       p: 0,
       prompt: "En ledare diskuterar jämlikt med gruppen. Vilken stil?",
       answer: "Demokratisk.",
-      options: ["Demokratisk.", "Auktoritär.", "Låt gå.", "Reaktiv."],
+      options: ["Demokratisk.", "Auktoritär.", "Låt-gå-stil.", "Reaktiv."],
     },
     {
       id: "t30",
@@ -4301,9 +4301,9 @@ const DATA = {
       chapter: "1",
       p: 0,
       prompt:
-        "PROVFOKUS: Förklara temperament och personlighet samt skillnaden. Ge exempel.",
+        "PROVFOKUS: Förklara begreppen temperament och personlighet samt skillnaden mellan dem. Ge exempel.",
       answer:
-        "Temperament är medfödd reaktionsstil på yttre och inre stimuli. Personlighet är en relativt stabil helhet av tankar, känslor och beteende. Temperament utgör en grund men miljö och erfarenheter formar personligheten. Ett försiktigt barn kan lära sig att agera modigt i sociala situationer.",
+        "Temperament är en medfödd reaktionsstil på yttre och inre stimuli. Personlighet är en relativt stabil helhet av tankar, känslor och beteende. Temperament utgör en grund men miljö och erfarenheter formar personligheten. Ett försiktigt barn kan lära sig att agera modigt i sociala situationer.",
       options: [],
     },
     {
@@ -4398,7 +4398,7 @@ const DATA = {
       p: 0,
       prompt: "Varför gynnas ingruppen och hur kan polarisering minskas?",
       answer:
-        "Enligt Tajfel och Turner kan grupptillhörighet stärka positiv social identitet. Skillnader mot utgruppen kan överdrivas. Saklig information om attityder, dialog och empati kan minska polarisering.",
+        "Enligt Tajfel och Turner kan grupptillhörighet stärka en positiv social identitet. Skillnader mot utgruppen kan överdrivas. Saklig information om attityder, dialog och empati kan minska polarisering.",
       options: [],
     },
     {
@@ -4424,7 +4424,7 @@ const DATA = {
       id: "t52",
       chapter: "13–14",
       p: 0,
-      prompt: "Skilj stereotyp, fördom, diskriminering, stigma och haloeffekt.",
+      prompt: "Skilj mellan stereotyp, fördom, diskriminering, stigma och haloeffekt.",
       answer:
         "Stereotyp: gruppgeneralisering. Fördom: negativ attityd. Diskriminering: ojämlik behandling. Stigma: social stämpling som kan leda till statusförlust och utestängning. Haloeffekt: ett intryck färgar omdömet om andra egenskaper hos samma person.",
       options: [],
@@ -4436,7 +4436,7 @@ const DATA = {
       prompt:
         "Vad studerar social neurovetenskap? Jämför en- och tvåpersonsstudier och förklara spegelneuron.",
       answer:
-        "Social neurovetenskap undersöker social informationsbearbetning och socialt beteende. Enpersonsstudier mäter en persons hjärnaktivitet vid sociala stimuli; tvåpersonsstudier mäter båda samspelande personerna. Spegelneuron kan vara aktiva både när en handling utförs och när en liknande handling observeras.",
+        "Social neurovetenskap undersöker social informationsbearbetning och socialt beteende. Enpersonsstudier mäter en persons hjärnaktivitet vid sociala stimuli; tvåpersonsstudier mäter hjärnaktiviteten hos båda personerna medan de samspelar. Spegelneuron kan vara aktiva både när en handling utförs och när en liknande handling observeras.",
       options: [],
     },
   ],
@@ -4456,12 +4456,12 @@ const NOTES = [
   [
     "3",
     "Arv och miljö",
-    "Beteendegenetik, tvilling- och adoptionsstudier. Heritabilitet gäller populationsvariation, inte en individ. I Vukasović och Bratkos meta-analys (2015) uppskattades ärftlighetsgraden för personlighetsdrag till i genomsnitt cirka 40 procent. Skattningen varierade med studiernas upplägg. Medfött är inte alltid ärftligt. Proaktivt: söker miljö. Evokativt: väcker reaktioner. Reaktivt: tolkar och reagerar.",
+    "Beteendegenetik, tvilling- och adoptionsstudier. Heritabilitet gäller populationsvariation, inte en individ. I Vukasović och Bratkos metaanalys (2015) uppskattades ärftlighetsgraden för personlighetsdrag till i genomsnitt cirka 40 procent. Skattningen varierade med studiernas upplägg. Medfött är inte alltid ärftligt. Proaktivt: söker miljö. Evokativt: väcker reaktioner. Reaktivt: tolkar och reagerar.",
   ],
   [
     "4",
     "Temperament",
-    "Medfödd reaktionsstil och personlighetens biologiska grund. Aktivitet, rytmicitet, försiktighet. Kagan: hämmat, ohämmat och mellanformer. Amygdala och limbiska systemet deltar i känsloreaktioner. BAS: belöning och närmande; BIS: hämning vid målkonflikter i den reviderade teorin. Reaktivitet: styrka, hastighet och varaktighet; självreglering: reglering. Thomas och Chess: lätt, svårt, långsamt anpassande.",
+    "Medfödd reaktionsstil och personlighetens biologiska grund. Aktivitet, rytmicitet, försiktighet. Kagan: hämmat, ohämmat och mellanformer. Amygdala och limbiska systemet deltar i känsloreaktioner. BAS: belöning och närmande; BIS: hämning vid målkonflikter i den reviderade teorin. Reaktivitet: styrka, hastighet och varaktighet; självreglering: reglering. Thomas och Chess: lätt, svårt, långsamt anpassningsbart.",
   ],
   [
     "5",
@@ -4471,7 +4471,7 @@ const NOTES = [
   [
     "6",
     "Motivation och tänkande",
-    "Attribution: tolkning av orsak. Motivation: motivens helhet. Handlings- och tolkningsstil: sätt att hantera situationer. Sociokognitiv teori: individens tankar och känslor, handlingar och miljö påverkar varandra. Självförmåga: tilltro till att klara en uppgift.",
+    "Attribution: tolkning av orsak. Motivation: helheten av individens motiv. Handlings- och tolkningsstil: sätt att hantera situationer. Sociokognitiv teori: individens tankar och känslor, handlingar och miljö påverkar varandra. Självförmåga: tilltro till att klara en uppgift.",
   ],
   [
     "7",
@@ -4486,7 +4486,7 @@ const NOTES = [
   [
     "10",
     "Grupp och social identitet",
-    "Grupper kan bygga på samspel, gemensamma mål eller en gemensam social kategori. Intimgrupp, uppgiftsorienterad grupp, social kategori och folkmassa. Tajfel och Turner: gynnande av ingruppen kan stödja positiv social identitet. Kohesion, gemensamt mål, kompetens och miljö stöder framgång. Roll = beteendeförväntning, status = social ställning. Auktoritär, demokratisk och låt gå-ledarstil. Gruppdynamik, synergi, kollektiv intelligens, transaktivt minne. Polarisering kan minskas genom dialog, kunskap och empati.",
+    "Grupper kan bygga på samspel, gemensamma mål eller en gemensam social kategori. Intimgrupp, uppgiftsorienterad grupp, social kategori och folkmassa. Tajfel och Turner: gynnande av ingruppen kan stödja en positiv social identitet. Kohesion, gemensamt mål, kompetens och miljö stöder framgång. Roll = beteendeförväntning, status = social ställning. Auktoritär, demokratisk och låt-gå-ledarstil. Gruppdynamik, synergi, kollektiv intelligens, transaktivt minne. Polarisering kan minskas genom dialog, kunskap och empati.",
   ],
   [
     "11",
@@ -4501,6 +4501,6 @@ const NOTES = [
   [
     "16",
     "Sociala färdigheter och neurovetenskap",
-    "Sociala färdigheter: känslouttryck, tolkning av andra och konflikthantering. Social neurovetenskap studerar social informationsbearbetning. Spegelneuron kan vara aktiva både när en handling utförs och när en liknande handling observeras. Enpersonsstudier mäter en deltagares hjärna; tvåpersonsstudier mäter båda samspelande deltagarna.",
+    "Sociala färdigheter: känslouttryck, tolkning av andra och konflikthantering. Social neurovetenskap studerar social informationsbearbetning. Spegelneuron kan vara aktiva både när en handling utförs och när en liknande handling observeras. Enpersonsstudier mäter en deltagares hjärnaktivitet; tvåpersonsstudier mäter hjärnaktiviteten hos båda deltagarna medan de samspelar.",
   ],
 ];
