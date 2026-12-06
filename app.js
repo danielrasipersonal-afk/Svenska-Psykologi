@@ -236,7 +236,9 @@ MODES.push(
     "Mät kunskapen",
   ],
 );
+MODES.push(["chapterQuick", "⚡", "Kapitelkoll", "Upp till fem frågor med facit direkt", "Kort övning"]);
 const chapterModes = [
+    "chapterQuick",
     "chapter",
     "chapterMC",
     "chapterOpen",
@@ -555,7 +557,12 @@ function bindModes() {
     .forEach((b) => (b.onclick = () => configure(b.dataset.mode)));
 }
 
+let chapterPreviousScope = null;
 function home() {
+  if (chapterPreviousScope !== null) {
+    scope = chapterPreviousScope;
+    chapterPreviousScope = null;
+  }
   run = null;
   pair = null;
   mode = null;
@@ -579,6 +586,7 @@ function home() {
         <p class="buddy-speech" id="buddy-speech" aria-live="polite">${E(BUDDY_TIPS[0])}</p>
       </div>
     </section>
+    ${chapterCheckPanel()}
     <section class="section" id="study-path" tabindex="-1">
       <h2 class="section-head">Välj ditt studiespår</h2>
       <p class="study-intro">När du klarar en nivå går begreppet vidare till nästa nivå i nästa omgång.</p>
@@ -614,6 +622,7 @@ function home() {
   );
   bindModes();
   bindVariety();
+  bindChapterCheck();
   let tipIndex = 0;
   $("buddy-tip").onclick = () => {
     tipIndex = (tipIndex + 1) % BUDDY_TIPS.length;
@@ -626,8 +635,77 @@ function home() {
   $("surprise").onclick = () => configure(sh(["flash", "pairs", "flight"])[0]);
 }
 
+function chapterCheckPanel() {
+  const match = /^#kapitel=([1-9][0-9]?)$/.exec(location.hash);
+  const preset = C.find((c) => String(c.n) === match?.[1]);
+  return `<section class="section chapter-check" id="kapitelkoll" aria-labelledby="chapter-check-title">
+    <span class="tag">⚡ Kort övning</span>
+    <h2 id="chapter-check-title" tabindex="-1">Kapitelkoll</h2>
+    <p class="muted">Välj ett kapitel och träna på upp till fem flervalsfrågor med facit direkt.</p>
+    <div class="chapter-check-controls">
+      <label for="quick-chapter">Kapitel<select id="quick-chapter">${C.map((c) =>
+        `<option value="${c.n}"${c === preset ? " selected" : ""}>${c.n}. ${E(c.title)}</option>`,
+      ).join("")}</select></label>
+      <button class="primary" id="chapter-start">Starta kapitelkollen</button>
+      <button class="ghost" id="chapter-share">Kopiera kapitellänk</button>
+    </div>
+    <p class="muted"><small>Länken öppnar det valda kapitlet. Den innehåller inga svar eller resultat.</small></p>
+    <label id="chapter-link-field" for="chapter-link" hidden>Kopiera länken manuellt<input id="chapter-link" type="url" readonly></label>
+    <p class="muted" id="chapter-status" role="status"></p>
+  </section>`;
+}
+function bindChapterCheck() {
+  const select = $("quick-chapter");
+  const field = $("chapter-link-field");
+  const status = $("chapter-status");
+  const clearLink = () => {
+    field.hidden = true;
+    status.textContent = "";
+  };
+  select.onchange = clearLink;
+  $("chapter-start").onclick = () => {
+    chapterPreviousScope = scope;
+    mode = "chapterQuick";
+    scope = "all";
+    chapter = select.value;
+    length = 5;
+    launch();
+  };
+  $("chapter-share").onclick = async () => {
+    const value = select.value;
+    const url = new URL(location.pathname, location.origin);
+    url.hash = "kapitel=" + value;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (select.isConnected && select.value === value) {
+        field.hidden = true;
+        status.textContent = "Kapitellänken är kopierad.";
+      }
+    } catch {
+      if (!select.isConnected || select.value !== value) return;
+      $("chapter-link").value = url.href;
+      field.hidden = false;
+      $("chapter-link").focus();
+      $("chapter-link").select();
+      status.textContent = "Markera och kopiera länken.";
+    }
+  };
+}
+function goToLinkedChapter() {
+  const match = /^#kapitel=([1-9][0-9]?)$/.exec(location.hash);
+  if (!match || !C.some((c) => String(c.n) === match[1])) return;
+  if (view === "round" && run && !run.finished &&
+      !confirm("Avsluta omgången och öppna kapitellänken?")) return;
+  home();
+  $("chapter-check-title").focus();
+  $("kapitelkoll").scrollIntoView();
+}
 function configure(m) {
   if (!modes[m]) return;
+  if (chapterPreviousScope !== null) {
+    scope = chapterPreviousScope;
+    chapterPreviousScope = null;
+  }
   run = null;
   pair = null;
   roundSerial++;
@@ -678,12 +756,12 @@ function taskPool(m) {
         m === "teacherMC" ? q.options.length : !q.options.length,
       )
     : chapterQs();
-  if (m === "chapterMC" || m === "exam")
+  if (m === "chapterMC" || m === "chapterQuick" || m === "exam")
     qs = qs.filter((q) => q.options.length);
   if (m === "chapterOpen") qs = qs.filter((q) => !q.options.length);
   if (m === "chapterWeak")
     qs = qs.filter((q) =>
-      ["chapter", "chapterMC", "chapterOpen", "chapterWeak"].some(
+      ["chapter", "chapterMC", "chapterOpen", "chapterWeak", "chapterQuick"].some(
         (k) => rec(k, q.id).wrong > 0,
       ),
     );
@@ -898,7 +976,7 @@ function startRun(repeat) {
       .map((t) => questionTerm(t, mode));
   }
   if (repeat) chosen = repeat.map((q) => ({ ...q, options: [...q.options] }));
-  if (!isExamMode(mode) && !repeat) {
+  if (!isExamMode(mode) && mode !== "chapterQuick" && !repeat) {
     const taskMode = isTaskMode(mode);
     const available = new Map(
       taskMode
@@ -940,6 +1018,12 @@ function startRun(repeat) {
     max: Math.min(chosen.length + 24, Math.max(24, chosen.length * 3)),
     selected: 0,
   };
+  if (!chosen.length && mode === "chapterQuick") {
+    home();
+    toast("Kapitlet har inga flervalsfrågor.");
+    $("quick-chapter").focus();
+    return;
+  }
   if (!chosen.length) {
     page(
       `<section class="panel stack">${head(modes[mode][2], "Inga frågor att visa")}<h2>${mode === "review" ? "Inga förklarade begrepp ännu" : ["weak", "chapterWeak"].includes(mode) ? "Inga registrerade fel i området" : "Du har tränat alla begrepp här!"}</h2><p>${mode === "review" ? "Förklara ett begrepp med egna ord i snabbspåret eller fördjupningsspåret först." : ["weak", "chapterWeak"].includes(mode) ? "Fortsätt med en vanlig träningsomgång eller välj ett annat område." : "Prova ett annat studieområde eller repetera de begrepp du redan har förklarat."}</p><div class="actions"><button class="primary" data-mode="${mode === "review" ? "quick" : "review"}">${mode === "review" ? "Snabbspår" : "Repetition"}</button><button class="ghost" id="again">Byt område</button></div></section>`,
@@ -1109,13 +1193,15 @@ function grade(ok, given) {
         S.explained[q.root] = true;
     }
     S.records[mode + ":" + id] = r;
-    let key = pendingKey(),
-      pending = (S.pending[key] || []).filter((x) => x.id !== q.id);
-    if (!ok) {
-      pending.push(q);
-      g.queue.push({ q, at: g.count + 2, retry: true });
+    if (mode !== "chapterQuick") {
+      let key = pendingKey(),
+        pending = (S.pending[key] || []).filter((x) => x.id !== q.id);
+      if (!ok) {
+        pending.push(q);
+        g.queue.push({ q, at: g.count + 2, retry: true });
+      }
+      S.pending[key] = pending;
     }
-    S.pending[key] = pending;
     save();
   }
   if ($("answer")) $("answer").disabled = true;
@@ -1150,6 +1236,10 @@ function grade(ok, given) {
       `<div class="feedback bad"><h3>Inte riktigt ännu</h3>${given ? `<p><strong>Ditt svar:</strong> ${E(given)}</p>` : ""}<p><strong>Modellsvar:</strong> ${E(q.answer)}</p><p class="note">Ingen nivå sänks. Samma fråga återkommer efter två andra frågor när det är möjligt.</p><button class="secondary" id="hideModel" style="margin-top:10px">Dölj och förklara ur minnet</button></div>`,
       "fb",
     );
+    if (mode === "chapterQuick") {
+      $("fb").querySelector(".note").textContent = "Du kan öva på frågan igen efter omgången.";
+      navigation();
+    }
     $("hideModel").onclick = () => {
       show(
         `<div class="feedback"><h3>Återkalla svaret</h3><textarea id="retryText" placeholder="Förklara ur minnet eller säg svaret högt…"></textarea><button class="secondary" id="compare">Jämför med modellsvaret</button></div>`,
@@ -1158,7 +1248,7 @@ function grade(ok, given) {
       $("compare").onclick = () => {
         let a = $("retryText").value;
         show(
-          `<div class="feedback"><h3>Jämför</h3>${a ? `<p><strong>Din förklaring:</strong> ${E(a)}</p>` : ""}<p><strong>Modellsvar:</strong> ${E(q.answer)}</p><p class="note">Repetitionsförsöket ger inte extra poäng. Du får frågan igen.</p></div>`,
+          `<div class="feedback"><h3>Jämför</h3>${a ? `<p><strong>Din förklaring:</strong> ${E(a)}</p>` : ""}<p><strong>Modellsvar:</strong> ${E(q.answer)}</p><p class="note">${mode === "chapterQuick" ? "Du kan öva på frågan igen efter omgången." : "Repetitionsförsöket ger inte extra poäng. Du får frågan igen."}</p></div>`,
           "fb",
         );
         navigation();
@@ -1198,7 +1288,13 @@ function finish() {
   );
   $("quit").onclick = home;
   $("restart").onclick = () => startRun();
-  $("settings").onclick = () => configure(mode);
+  $("settings").onclick = () => {
+    if (mode !== "chapterQuick") return configure(mode);
+    const previousChapter = chapter;
+    home();
+    $("quick-chapter").value = previousChapter;
+    $("quick-chapter").focus();
+  };
   if ($("mistakes")) $("mistakes").onclick = () => startRun(bad);
   bindModes();
   if (score >= 80 && !isExamMode(mode)) burst(true);
@@ -1417,3 +1513,5 @@ document.addEventListener("keydown", (e) => {
   }
 });
 home();
+window.addEventListener("hashchange", goToLinkedChapter);
+goToLinkedChapter();

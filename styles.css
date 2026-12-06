@@ -1100,3 +1100,27 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* Additive chapter practice; uses the existing theme and mobile spacing. */
+.chapter-check {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: clamp(16px, 4vw, 28px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.chapter-check-controls {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 8px;
+}
+.chapter-check-controls label, .chapter-check select, #chapter-link { width: 100%; min-width: 0; }
+#chapter-link-field { width: 100%; }
+#chapter-status:empty { display: none; }
+@media (max-width: 680px) {
+  .chapter-check-controls { grid-template-columns: minmax(0, 1fr); }
+}
